@@ -51,6 +51,14 @@ def check_files(root):
     empty = root / "empty"
     empty.write_bytes(b"")
     assert json.loads(cli("stats", empty))["min_bytes"] is None
+    idx = root / "input.tfindex"
+    cli("index", source, idx)
+    offsets = [tuple(map(int, row.split())) for row in idx.read_text().splitlines()]
+    with source.open("rb") as stream:
+        assert len(offsets) == len(records)
+        for (offset, length), expected in zip(offsets, records):
+            stream.seek(offset)
+            assert stream.read(length) == expected
     paths = []
     for index, expected in enumerate(payloads, 1):
         output = root / f"raw {index}"
@@ -91,7 +99,8 @@ def check_damage(root):
         broken.write_bytes(valid + suffix)
         error = cli("verify", broken, code=1)
         assert "record 2 at byte 19" in error and message in error, error
-    for command, args in [("shard", [broken, 1, root / "failed"]),
+    for command, args in [("index", [broken, root / "failed"]),
+                          ("shard", [broken, 1, root / "failed"]),
                           ("merge", [root / "failed", broken]),
                           ("pack", [root / "failed", broken, root / "absent"])]:
         cli(command, *args, code=1)

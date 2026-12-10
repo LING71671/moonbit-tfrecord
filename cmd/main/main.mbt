@@ -16,9 +16,10 @@ async fn run(args : ArrayView[String]) -> Unit {
     ["stats", path] => stats(path)
     ["extract", path, index, output] => extract(path, positive(index), output)
     ["shard", path, limit, directory] => shard(path, positive(limit), directory)
+    ["index", path, output] => write_index(path, output)
     _ => {
       @stdio.stderr.text.write(
-        "Usage: moon run cmd/main -- verify FILE | stats FILE | pack OUTPUT INPUT... | merge OUTPUT FILE... | extract FILE INDEX OUTPUT | shard FILE RECORDS DIR\n",
+        "Usage: moon run cmd/main -- verify FILE | stats FILE | index FILE OUTPUT | pack OUTPUT INPUT... | merge OUTPUT FILE... | extract FILE INDEX OUTPUT | shard FILE RECORDS DIR\n",
       )
       @env.exit(2)
     }

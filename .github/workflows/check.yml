@@ -16,3 +16,6 @@ jobs:
       - run: moon test --deny-warn
       - run: moon build cmd/main --target wasm --release
       - run: python tests/cli.py
+      - uses: astral-sh/setup-uv@v6
+      - name: Check both directions with TensorFlow
+        run: uv run --no-project --python 3.12 --with tensorflow-cpu==2.20.0 python tests/tensorflow_interop.py

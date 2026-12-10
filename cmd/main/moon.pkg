@@ -1,0 +1,8 @@
+import {
+  "LING71671/tfrecord",
+  "moonbitlang/core/env",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/stdio",
+}
+
+pkgtype(kind: "executable")

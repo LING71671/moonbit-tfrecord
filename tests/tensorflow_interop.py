@@ -27,6 +27,12 @@ def tensorflow_read(paths):
 
 
 def compare(root):
+    fixture = ROOT / "examples/labels.tfrecord"
+    labels = []
+    for data in tensorflow_read([fixture]):
+        features = tf.train.Example.FromString(data).features.feature
+        labels.append(features["label"].int64_list.value[0])
+    assert labels == [0, 1, 1, 0, 2]
     samples = [example(i) for i in range(5)]
     source = root / "tf-writer.tfrecord"
     with tf.io.TFRecordWriter(str(source)) as writer:

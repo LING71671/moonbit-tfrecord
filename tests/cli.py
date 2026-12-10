@@ -11,7 +11,7 @@ PROGRAM = ROOT / "_build/wasm/release/build/cmd/main/main.wasm"
 
 def cli(*args, code=0):
     result = subprocess.run(
-        ["moonrun", str(PROGRAM), *map(str, args)],
+        ["moonrun", str(PROGRAM), "--", *map(str, args)],
         text=True, encoding="utf-8", capture_output=True, cwd=ROOT, timeout=30,
     )
     assert result.returncode == code, (args, result.returncode, result.stdout, result.stderr)
@@ -39,6 +39,8 @@ def frame(payload):
 
 
 def check_files(root):
+    assert "verify FILE" in cli("--help")
+    assert "OK 5 records" in cli("verify", ROOT / "examples/labels.tfrecord")
     source = root / "input.tfrecord"
     payloads = [b"", b"abc", bytes(range(256)), b"\0" * 65537, b"end"]
     records = [frame(p) for p in payloads]

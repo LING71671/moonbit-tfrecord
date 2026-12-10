@@ -9,13 +9,16 @@ async fn run(args : ArrayView[String]) -> Unit {
       }
       println("OK \{reader.count} records, \{reader.offset} bytes")
     }
-    ["pack", output, first, .. more] => pack(output, first, more)
+    ["pack", output, first, .. more] =>
+      combine(output, [first, ..more], RawFiles)
+    ["merge", output, first, .. more] =>
+      combine(output, [first, ..more], Shards)
     ["stats", path] => stats(path)
     ["extract", path, index, output] => extract(path, positive(index), output)
     ["shard", path, limit, directory] => shard(path, positive(limit), directory)
     _ => {
       @stdio.stderr.text.write(
-        "Usage: moon run cmd/main -- verify FILE | stats FILE | pack OUTPUT INPUT... | extract FILE INDEX OUTPUT | shard FILE RECORDS DIR\n",
+        "Usage: moon run cmd/main -- verify FILE | stats FILE | pack OUTPUT INPUT... | merge OUTPUT FILE... | extract FILE INDEX OUTPUT | shard FILE RECORDS DIR\n",
       )
       @env.exit(2)
     }

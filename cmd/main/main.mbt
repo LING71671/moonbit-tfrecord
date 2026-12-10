@@ -9,8 +9,11 @@ async fn run(args : ArrayView[String]) -> Unit {
       }
       println("OK \{reader.count} records, \{reader.offset} bytes")
     }
+    ["pack", output, first, .. more] => pack(output, first, more)
     _ => {
-      @stdio.stderr.text.write("Usage: moon run cmd/main -- verify FILE\n")
+      @stdio.stderr.text.write(
+        "Usage: moon run cmd/main -- verify FILE | pack OUTPUT INPUT...\n",
+      )
       @env.exit(2)
     }
   }

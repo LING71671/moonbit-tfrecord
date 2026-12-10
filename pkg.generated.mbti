@@ -6,6 +6,8 @@ pub const MAX_PAYLOAD : Int32 = 67108864
 
 pub fn check_payload(BytesView, BytesView) -> Result[Unit, String]
 
+pub fn encode(BytesView) -> Result[Bytes, String]
+
 pub fn payload_size(BytesView) -> Result[Int32, String]
 
 // Errors

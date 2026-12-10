@@ -11,9 +11,10 @@ async fn run(args : ArrayView[String]) -> Unit {
     }
     ["pack", output, first, .. more] => pack(output, first, more)
     ["stats", path] => stats(path)
+    ["extract", path, index, output] => extract(path, positive(index), output)
     _ => {
       @stdio.stderr.text.write(
-        "Usage: moon run cmd/main -- verify FILE | stats FILE | pack OUTPUT INPUT...\n",
+        "Usage: moon run cmd/main -- verify FILE | stats FILE | pack OUTPUT INPUT... | extract FILE INDEX OUTPUT\n",
       )
       @env.exit(2)
     }
